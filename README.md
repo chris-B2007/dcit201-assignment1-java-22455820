@@ -75,7 +75,61 @@ Caught: Invalid phone number
 
 ---
 
-## Questions 2, 3, 4
+## Question 2: Inheritance (Transport Fares)
+
+### How to run
+```bash
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+```
+===== TESTING VEHICLES =====
+
+Reg: GR-0001-24 | Capacity: 15 | Route: Makola-Tema
+Fare for 20.0 km: GHS 18.50
+
+Reg: GR-0002-24 | Capacity: 4 | Air-Conditioned: Yes
+Fare for 20.0 km: GHS 42.00
+
+Reg: GR-0003-24 | Capacity: 50 | Company: OSA Transport
+Fare for 20.0 km: GHS 33.00
+
+Reg: GR-0004-24 | Capacity: 30 | Company: Gold Coast Express | Wi-Fi: Yes
+Fare for 20.0 km: GHS 51.00
+
+===== TESTING POLYMORPHISM =====
+All vehicles use the same Vehicle[] array
+Each one calculates its own fare correctly
+```
+
+### Class Hierarchy
+```
+Vehicle (base)
+  ├── Trotro (adds route, fare = baseFare + 0.80 * km)
+  ├── Taxi (capacity always 4, fare +20% if A/C)
+  ├── IntercityBus (adds company, uses Vehicle fare)
+  └── VipBus (extends IntercityBus, fare × 1.5, adds Wi-Fi)
+```
+
+### Why getRegistrationNumber() is final
+
+If Taxi or another subclass could override `getRegistrationNumber()`, they might return something different—like hiding the registration or changing it. Making it `final` ensures every vehicle's registration is accessible the same way. Try this in Taxi:
+
+```java
+@Override
+public final String getRegistrationNumber() { ... }
+```
+
+**Compiler error:** `... attempting to assign weaker access privileges...'public' expected`
+
+It prevents subclasses from breaking the contract that every Vehicle has a fixed registration number.
+
+---
+
+## Questions 3, 4
 
 [To be completed]
 
