@@ -1,3 +1,5 @@
+//Name: Bondam Christopher Kweku | ID: 22455820 | Question 4
+
 public class EmailNotification extends Notification implements Schedulable{
     public EmailNotification(String recipient, String message){
         super(recipient, message);
@@ -22,7 +24,7 @@ public class EmailNotification extends Notification implements Schedulable{
     }
     @Override
     public String schedule(String dateTime){
-        return " Email scheduled for " + dateTime;
+        return "Email scheduled for " + dateTime;
     }
 
 

@@ -28,19 +28,5 @@ public class NotificationTest {
 
         System.out.println("\n===== SCHEDULING =====");
         service.scheduleAll("2026-12-25 10:00");
-
-        System.out.println("\n===== TRY ABSTRACT INSTANTIATION =====");
-        try {
-            Notification n = new Notification("test", "test") {
-                @Override
-                public String getChannel() { return ""; }
-                @Override
-                public boolean isValidRecipient() { return false; }
-                @Override
-                public double getCost() { return 0; }
-            };
-        } catch (Exception e) {
-            System.out.println("Cannot instantiate abstract class: " + e.getMessage());
-        }
     }
 }
