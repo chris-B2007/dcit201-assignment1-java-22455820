@@ -225,10 +225,13 @@ public class T { public static void main(String[] a){ Notification n = new Notif
 ---
 
 ### AI Tool Usage
-I used Claude AI to:
+
+I used Claude AI as a helper, not to write my program. I wrote the classes and test programs for all four questions myself. The AI was used to:
 - Explain OOP concepts (encapsulation, inheritance, polymorphism, abstraction)
-- Help debug compile errors and understand error messages
+- Explain compile errors and fix them in my Q3 code (typos and syntax errors such as a missing semicolon, a misspelled `double`, and `@override`), and make `describe()` use pattern matching
+- Add the missing name/ID header comments and clean up my Q4 test
+- Help draft the README answers for Q3 and Q4, which I reviewed
 - Review the logic of methods like `withdraw()` and `transfer()`
 - Explain how regex patterns work for validation
 
-I wrote all the code myself and can explain every line.
+I have read the final code and can explain every line.
