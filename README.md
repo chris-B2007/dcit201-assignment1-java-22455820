@@ -2,7 +2,7 @@
 
 **Name:** Bondam Christopher Kweku  
 **Student ID:** 22455820  
-**Repository:** https://github.com/[your-username]/dcit201-assignment1-java-22455820
+**Repository:** https://github.com/chris-B2007/dcit201-assignment1-java-22455820
 
 ---
 
@@ -116,25 +116,115 @@ Vehicle (base)
 
 ### Why getRegistrationNumber() is final
 
-If Taxi or another subclass could override `getRegistrationNumber()`, they might return something different—like hiding the registration or changing it. Making it `final` ensures every vehicle's registration is accessible the same way. Try this in Taxi:
+If Taxi or another subclass could override `getRegistrationNumber()`, they might return something different—like hiding the registration or changing it. Making it `final` ensures every vehicle's registration is accessible the same way. When I tried to override it in Taxi, the compiler refused because the method in Vehicle is `final`.
 
-```java
-@Override
-public final String getRegistrationNumber() { ... }
+**Compiler error:**
 ```
-
-**Compiler error:** `... attempting to assign weaker access privileges...'public' expected`
+Taxi.java:27: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() { return "X"; }
+                  ^
+  overridden method is final
+```
 
 It prevents subclasses from breaking the contract that every Vehicle has a fixed registration number.
 
 ---
 
-## Questions 3, 4
+## Question 3: Polymorphism (Staff Payroll)
 
-[To be completed]
+### How to run
+```bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+```
+===== TESTING POLYMORPHISM =====
+
+===== ALL EMPLOYEES =====
+E001 | Ama Mensah | Salaried | GHS 2000.00
+E002 | Kofi Asante | Hourly | GHS 2850.00
+E003 | Akosua Boateng | Commission | GHS 1750.00
+E004 | Benjamin Osei | Intern | GHS 1200.00
+
+===== TOTAL PAYROLL =====
+Total: GHS 7800.00
+
+===== BONUSES =====
+Ama Mensah 10% bonus: GHS 200.00
+Ama Mensah 15% bonus: GHS 300.00
+
+===== DESCRIPTIONS =====
+Ama Mensah is on a fixed amount
+Kofi Asante worked 180.0 hours
+Akosua Boateng sold GHS 5000.0
+Benjamin Osei is on a fixed amount
+```
+
+### Compile-time vs run-time polymorphism
+
+**Compile-time (overloading):** the two `calculateBonus` methods in `Payroll`, `calculateBonus(Employee e)` and `calculateBonus(Employee e, double percent)`. The compiler picks which one to call from the arguments.
+
+**Run-time (overriding):** `calculatePay()` and `getRole()` are overridden in `HourlyEmployee`, `CommissionEmployee` and `Intern`. When `totalPayroll()` or `toString()` calls them on an `Employee` reference, Java chooses the version to run from the real object's class while the program is running.
+
+### Why does each employee print the correct role when the array type is Employee[]?
+
+The array type only decides which methods can be called. The version that runs is chosen by dynamic dispatch, which looks at the actual object in memory. `staff[1]` is really an `HourlyEmployee`, so `getRole()` runs the `HourlyEmployee` version and returns "Hourly". `Employee.toString()` calls `getRole()` and `calculatePay()` instead of reading fields, so each subclass shows its own values.
+
+---
+
+## Question 4: Abstraction (Student Notification Service)
+
+### How to run
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+```
+===== TESTING NOTIFICATIONS =====
+
+===== SENDING ALL =====
+SMS to 0241234567: Hello from assignment (Cost: GHS 0.05)
+Email to user@example.com: This is a test email (Cost: GHS 0.00)
+Push to tok_1234567890ab: Push notification (Cost: GHS 0.00)
+SMS to 0249876543: This is a very long message th... (Cost: GHS 0.10)
+Failed: Invalid recipient
+Failed: Invalid recipient
+Failed: Invalid recipient
+
+Total cost: GHS 0.15
+
+===== SCHEDULING =====
+SMS scheduled for 2026-12-25 10:00
+Email scheduled for 2026-12-25 10:00
+SMS scheduled for 2026-12-25 10:00
+```
+
+### Trying `new Notification(...)`
+
+```
+T.java:1: error: Notification is abstract; cannot be instantiated
+public class T { public static void main(String[] a){ Notification n = new Notification("0241234567","hi"); } }
+                                                                       ^
+1 error
+```
+
+`Notification` is abstract because it has abstract methods (`getChannel`, `isValidRecipient`, `getCost`) with no body. An object of it would have nothing to run when those are called, so the compiler does not allow it.
+
+### Why is Notification an abstract class and Schedulable an interface?
+
+`Notification` is an abstract class because every channel **is a** notification and they share state and code: the `recipient` and `message` fields and the `send()` method. An abstract class can hold these and leave only the channel-specific parts for subclasses.
+
+`Schedulable` is an interface because scheduling is an **ability** that only some notifications have. `PushNotification` cannot be scheduled. A class can extend only one parent but implement many interfaces, so SMS and Email can add the ability without changing their place in the hierarchy.
+
+---
 
 ### AI Tool Usage
-
 I used Claude AI to:
 - Explain OOP concepts (encapsulation, inheritance, polymorphism, abstraction)
 - Help debug compile errors and understand error messages
