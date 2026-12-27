@@ -1,8 +1,10 @@
+//Name: Bondam Christopher Kweku | ID: 22455820 | Question 2
+
 public class VehicleTest {
     public static void main(String[] args) {
         System.out.println("===== TESTING VEHICLES =====\n");
 
-        // Create one of each vehicle type
+        // Create one of each vehicle type. this is for test purposes
         Vehicle[] vehicles = new Vehicle[4];
 
         vehicles[0] = new Trotro("GR-0001-24", 15, 2.50, "Makola-Tema");
