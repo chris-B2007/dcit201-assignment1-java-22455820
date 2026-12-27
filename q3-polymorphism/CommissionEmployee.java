@@ -1,4 +1,6 @@
-oublic class CommissionEmployee extends Employee {
+//Name: Bondam Christopher Kweku | ID: 22455820 | Question 3
+
+public class CommissionEmployee extends Employee {
     private double salesTotal;
     private  double commissionRate;
     public CommissionEmployee(String name, String staffId, double baseSalary, double salesTotal, double commissionRate){
@@ -16,6 +18,6 @@ oublic class CommissionEmployee extends Employee {
     }
     @Override
     public String getRole(){
-        return "Commission"
+        return "Commission";
     }
 }
